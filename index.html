@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="https://framerusercontent.com/images/c0z2TLP8Vruh4UchIrSxQOCMIk.png?width=64&height=64">
+    <link rel="apple-touch-icon" href="https://framerusercontent.com/images/c0z2TLP8Vruh4UchIrSxQOCMIk.png?width=180&height=180">
+    <title>Mandala Capture — Auto Screenshot Social Posts | Portfolio</title>
+    <meta name="description" content="Playwright script อัตโนมัติ แคปโพสจาก Mandala Cosmostrend แบ่งหมวดหมู่ ครั้งละ 150 โพส">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f8f9fb;
+            --surface: #ffffff;
+            --text: #1e293b;
+            --text-secondary: #475569;
+            --accent: #10b981;
+            --accent-dark: #047857;
+            --accent-light: #ecfdf5;
+            --purple: #7c3aed;
+            --purple-light: #f5f3ff;
+            --blue: #3b82f6;
+            --blue-light: #eff6ff;
+            --orange: #f59e0b;
+            --orange-light: #fffbeb;
+            --red: #ef4444;
+            --red-light: #fef2f2;
+            --border: #e2e8f0;
+            --code-bg: #1e1e2e;
+            --code-text: #cdd6f4;
+            --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+            --shadow-md: 0 4px 6px rgba(0,0,0,0.05), 0 2px 4px rgba(0,0,0,0.04);
+            --shadow-lg: 0 10px 25px rgba(0,0,0,0.08);
+            --radius: 12px;
+            --radius-sm: 8px;
+            --max-w: 780px;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'IBM Plex Sans Thai', -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.75;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            background: linear-gradient(135deg, #047857 0%, #065f46 50%, #064e3b 100%);
+            color: #ffffff;
+            padding: 80px 24px 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(circle at 70% 30%, rgba(255,255,255,0.06) 0%, transparent 50%);
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #10b981, #3b82f6, #f59e0b, #ef4444);
+        }
+        .hero-inner {
+            position: relative;
+            max-width: var(--max-w);
+            margin: 0 auto;
+        }
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        .hero h1 {
+            font-size: clamp(1.8rem, 5vw, 2.6rem);
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 16px;
+        }
+        .hero p {
+            font-size: 1.05rem;
+            opacity: 0.9;
+            max-width: 580px;
+            margin: 0 auto 24px;
+        }
+        .hero-tags {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .hero-tags span {
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(6px);
+            padding: 4px 14px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        /* ===== ARTICLE ===== */
+        article {
+            max-width: var(--max-w);
+            margin: 0 auto;
+            padding: 48px 24px;
+        }
+        .section-intro { margin-bottom: 24px; }
+        .section-intro h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        .section-intro p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+        hr.divider {
+            border: none;
+            height: 1px;
+            background: var(--border);
+            margin: 48px 0;
+        }
+
+        /* ===== PROBLEM / SOLUTION CARDS ===== */
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 28px 24px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+        .card::before {
+            content: attr(data-label);
+            position: absolute;
+            top: -12px;
+            left: 20px;
+            background: var(--accent);
+            color: white;
+            padding: 2px 14px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+        .card.purple::before { background: var(--purple); }
+        .card.blue::before { background: var(--blue); }
+        .card.orange::before { background: var(--orange); }
+        .card.red::before { background: var(--red); }
+        .card h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin: 8px 0;
+        }
+        .card p, .card li {
+            color: var(--text-secondary);
+            font-size: 0.92rem;
+            line-height: 1.7;
+        }
+        .card ul {
+            list-style: none;
+            margin-top: 12px;
+        }
+        .card ul li::before {
+            content: '▸ ';
+            color: var(--accent);
+            font-weight: 700;
+        }
+        .highlight {
+            background: var(--accent-light);
+            border-left: 3px solid var(--accent);
+            padding: 12px 16px;
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+            margin-top: 12px;
+            font-size: 0.9rem;
+            color: var(--accent-dark);
+            font-weight: 500;
+        }
+
+        /* ===== CODE BLOCK ===== */
+        .code-block {
+            background: var(--code-bg);
+            border-radius: var(--radius);
+            overflow: hidden;
+            margin: 24px 0;
+            box-shadow: var(--shadow-lg);
+        }
+        .code-header {
+            background: #313244;
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .code-dot {
+            width: 12px; height: 12px;
+            border-radius: 50%;
+        }
+        .code-dot.red { background: #f38ba8; }
+        .code-dot.yellow { background: #f9e2af; }
+        .code-dot.green { background: #a6e3a1; }
+        .code-filename {
+            color: #a6adc8;
+            font-size: 0.8rem;
+            font-family: 'IBM Plex Mono', monospace;
+            margin-left: auto;
+        }
+        .code-body {
+            padding: 20px;
+            overflow-x: auto;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.82rem;
+            line-height: 1.8;
+            color: var(--code-text);
+        }
+        .code-body .comment { color: #6c7086; }
+        .code-body .keyword { color: #cba6f7; }
+        .code-body .string { color: #a6e3a1; }
+        .code-body .number { color: #fab387; }
+        .code-body .func { color: #89b4fa; }
+
+        /* ===== FLOW DIAGRAM ===== */
+        .flow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 24px 0;
+        }
+        .flow-step {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 12px 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            font-size: 0.88rem;
+            font-weight: 600;
+        }
+        .flow-step .emoji { font-size: 1.4rem; display: block; margin-bottom: 4px; }
+        .flow-arrow { color: var(--accent); font-size: 1.2rem; font-weight: 700; }
+
+        /* ===== METRICS ===== */
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 16px;
+            margin: 24px 0;
+        }
+        .metric-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+        .metric-card .num {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+        .metric-card .num.purple { color: var(--purple); }
+        .metric-card .num.blue { color: var(--blue); }
+        .metric-card .num.orange { color: var(--orange); }
+        .metric-card .label {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+
+        /* ===== TERMINAL ===== */
+        .terminal {
+            background: #0f172a;
+            border-radius: var(--radius);
+            overflow: hidden;
+            margin: 24px 0;
+            box-shadow: var(--shadow-lg);
+        }
+        .terminal-header {
+            background: #1e293b;
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .terminal-body {
+            padding: 20px;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.8rem;
+            line-height: 1.9;
+            color: #94a3b8;
+            overflow-x: auto;
+        }
+        .terminal-body .green { color: #4ade80; }
+        .terminal-body .yellow { color: #fbbf24; }
+        .terminal-body .cyan { color: #22d3ee; }
+        .terminal-body .white { color: #f1f5f9; }
+        .terminal-body .dim { color: #475569; }
+        .terminal-body .bar { color: #10b981; }
+
+        /* ===== LEARNINGS ===== */
+        .learning-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px 24px;
+            margin-bottom: 16px;
+            box-shadow: var(--shadow);
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+        .learning-card strong {
+            color: var(--text);
+        }
+
+        /* ===== CLOSING ===== */
+        .closing {
+            text-align: center;
+            padding: 84px 24px 64px;
+            border-top: 1px solid var(--border);
+            margin-top: 0;
+            position: relative;
+        }
+        .closing h2 { font-size: 1.4rem; font-weight: 700; margin-bottom: 12px; }
+        .closing p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            max-width: 520px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+        .closing .stack-icons {
+            margin-top: 24px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .closing .stack-icon {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+        .mascot-half {
+            width: 180px;
+            height: 120px;
+            overflow: hidden;
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translate(-50%, -100%);
+        }
+        .mascot-half img { width: 100%; height: auto; display: block; }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 680px) {
+            .hero { padding: 60px 20px 40px; }
+            .hero h1 { font-size: 1.6rem; }
+            article { padding: 32px 16px; }
+            .flow { flex-direction: column; }
+            .flow-arrow { transform: rotate(90deg); }
+            .metrics { grid-template-columns: repeat(2, 1fr); }
+            .code-body { font-size: 0.75rem; }
+            .terminal-body { font-size: 0.72rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===== HERO ===== -->
+<div class="hero">
+    <div class="hero-inner">
+        <div class="hero-badge">AUTOMATION SCRIPT</div>
+        <h1>📸 Mandala Capture</h1>
+        <p>Script อัตโนมัติที่ใช้ Playwright แคปโพสจาก Mandala Cosmostrend — แบ่งหมวดหมู่ ครั้งละ 150 โพส พร้อม Retina @2x</p>
+        <div class="hero-tags">
+            <span>Playwright</span>
+            <span>Node.js</span>
+            <span>Web Scraping</span>
+            <span>Automation</span>
+        </div>
+    </div>
+</div>
+
+<!-- ===== ARTICLE ===== -->
+<article>
+
+    <!-- PROBLEM -->
+    <section class="section-intro">
+        <h2>Problem</h2>
+        <p>ทำไมต้องสร้าง Script นี้ขึ้นมา?</p>
+    </section>
+
+    <div class="card red" data-label="PAIN POINT">
+        <h3>แคปรูปทีละโพส ใช้เวลานานมาก</h3>
+        <p>Mandala Cosmostrend แสดงโพสโซเชียลเป็น card — ต้องแคปทีละโพส, เลื่อนหน้า, รอโหลด, crop ให้ตรง ทำ 150 โพสต่อหมวด x 4 หมวด = 600 รูป ใช้เวลาเกือบทั้งวัน</p>
+        <div class="highlight">ก่อนมี Script: ใช้เวลา ~6 ชั่วโมง สำหรับ 600 โพส</div>
+    </div>
+
+    <div class="card orange" data-label="CONSTRAINT">
+        <h3>ต้องแคปเป็นรูปสวย ไม่ใช่ raw data</h3>
+        <p>ทีมต้องการ screenshot ของ post card จริงๆ ไม่ใช่แค่ export CSV — เพราะต้องเอาไปวิเคราะห์ visual content, engagement pattern และ format ของแต่ละโพส</p>
+    </div>
+
+    <hr class="divider">
+
+    <!-- SOLUTION -->
+    <section class="section-intro">
+        <h2>Solution</h2>
+        <p>Playwright + Node.js = แคปอัตโนมัติแบบ Headless</p>
+    </section>
+
+    <div class="flow">
+        <div class="flow-step"><span class="emoji">🔐</span>Login</div>
+        <span class="flow-arrow">&rarr;</span>
+        <div class="flow-step"><span class="emoji">📂</span>Select Category</div>
+        <span class="flow-arrow">&rarr;</span>
+        <div class="flow-step"><span class="emoji">⏱</span>Set Duration</div>
+        <span class="flow-arrow">&rarr;</span>
+        <div class="flow-step"><span class="emoji">📸</span>Capture Posts</div>
+        <span class="flow-arrow">&rarr;</span>
+        <div class="flow-step"><span class="emoji">💾</span>Save @2x</div>
+    </div>
+
+    <div class="card" data-label="HOW IT WORKS">
+        <h3>Auto Capture ทีละ Post Card</h3>
+        <ul>
+            <li>Login ผ่าน Google OAuth (จำ session ครั้งแรกครั้งเดียว)</li>
+            <li>เลือกหมวดหมู่จาก config — Travel, Food, Horoscope, Sci-Tech</li>
+            <li>ซ่อน UI ที่ไม่ต้องการ (navbar, sidebar, popup, cookie banner)</li>
+            <li>Scroll + รอโหลดรูป → screenshot แต่ละ <code>.grid-item</code></li>
+            <li>บันทึกเป็น PNG @2x retina แยกโฟลเดอร์ตามหมวด + วันที่</li>
+        </ul>
+    </div>
+
+    <hr class="divider">
+
+    <!-- CONFIG -->
+    <section class="section-intro">
+        <h2>Configuration</h2>
+        <p>ตั้งค่าผ่าน config.json ไฟล์เดียว</p>
+    </section>
+
+    <div class="code-block">
+        <div class="code-header">
+            <span class="code-dot red"></span>
+            <span class="code-dot yellow"></span>
+            <span class="code-dot green"></span>
+            <span class="code-filename">config.json</span>
+        </div>
+        <div class="code-body">
+{<br>
+&nbsp;&nbsp;<span class="string">"url"</span>: <span class="string">"https://www.mandala-analytics.com/cosmostrend"</span>,<br>
+&nbsp;&nbsp;<span class="string">"duration"</span>: <span class="string">"7 วัน"</span>,<br>
+&nbsp;&nbsp;<span class="string">"postsPerCategory"</span>: <span class="number">150</span>,<br>
+&nbsp;&nbsp;<span class="string">"categories"</span>: [<br>
+&nbsp;&nbsp;&nbsp;&nbsp;{ <span class="string">"name"</span>: <span class="string">"การเดินทางและการท่องเที่ยว"</span>, <span class="string">"folder"</span>: <span class="string">"travel"</span> },<br>
+&nbsp;&nbsp;&nbsp;&nbsp;{ <span class="string">"name"</span>: <span class="string">"อาหารและเครื่องดื่ม"</span>, <span class="string">"folder"</span>: <span class="string">"food"</span> },<br>
+&nbsp;&nbsp;&nbsp;&nbsp;{ <span class="string">"name"</span>: <span class="string">"ดวงและความเชื่อ"</span>, <span class="string">"folder"</span>: <span class="string">"horoscope"</span> },<br>
+&nbsp;&nbsp;&nbsp;&nbsp;{ <span class="string">"name"</span>: <span class="string">"วิทยาศาสตร์และเทคโนโลยี"</span>, <span class="string">"folder"</span>: <span class="string">"scitech"</span> }<br>
+&nbsp;&nbsp;]<br>
+}
+        </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- TERMINAL OUTPUT -->
+    <section class="section-intro">
+        <h2>In Action</h2>
+        <p>ตัวอย่าง output เมื่อรัน script</p>
+    </section>
+
+    <div class="terminal">
+        <div class="terminal-header">
+            <span class="code-dot red"></span>
+            <span class="code-dot yellow"></span>
+            <span class="code-dot green"></span>
+            <span class="code-filename">Terminal</span>
+        </div>
+        <div class="terminal-body">
+<span class="white">╔══════════════════════════════════════════╗</span><br>
+<span class="white">║   Mandala Cosmostrend — Auto Capture     ║</span><br>
+<span class="white">╚══════════════════════════════════════════╝</span><br>
+<br>
+<span class="cyan">📅 วันที่: 2026-03-11</span><br>
+<span class="cyan">⏱  ระยะเวลา: 7 วัน</span><br>
+<span class="cyan">📊 จำนวนโพสต่อหมวด: 150</span><br>
+<span class="cyan">📂 หมวดหมู่: travel, food, horoscope, scitech</span><br>
+<br>
+<span class="green">✅ เข้าสู่ระบบสำเร็จ</span><br>
+<br>
+<span class="white">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span><br>
+<span class="yellow">📂 [1/4] การเดินทางและการท่องเที่ยว</span><br>
+<span class="white">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span><br>
+<span class="green">   ✅ เลือกหมวดแล้ว</span><br>
+<span class="dim">   ⏳ รอข้อมูลโหลด...</span><br>
+<span class="bar">   ████████████████████ 100% (150/150)</span><br>
+<span class="green">   ✅ เสร็จ: 150 โพส → travel/</span><br>
+<br>
+<span class="white">╔══════════════════════════════════════════╗</span><br>
+<span class="white">║             🎉 เสร็จทั้งหมด!             ║</span><br>
+<span class="white">╚══════════════════════════════════════════╝</span><br>
+<br>
+<span class="cyan">📁 captures/2026-03-04_2026-03-11/</span><br>
+<span class="dim">   └─ travel/    (150 โพส)</span><br>
+<span class="dim">   └─ food/      (150 โพส)</span><br>
+<span class="dim">   └─ horoscope/ (150 โพส)</span><br>
+<span class="dim">   └─ scitech/   (150 โพส)</span><br>
+<br>
+<span class="cyan">⏱  ใช้เวลา: 12 นาที 34 วินาที</span><br>
+<span class="cyan">📐 คุณภาพ: @2x retina</span>
+        </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- KEY FEATURES -->
+    <section class="section-intro">
+        <h2>Key Features</h2>
+        <p>ฟีเจอร์ที่ออกแบบมาแก้ปัญหาจริง</p>
+    </section>
+
+    <div class="card" data-label="SESSION">
+        <h3>Persistent Login — Login ครั้งเดียว</h3>
+        <p>ใช้ <code>launchPersistentContext</code> เก็บ session ไว้ ครั้งแรก login ผ่าน Google OAuth + 2FA ครั้งต่อไปไม่ต้อง login ใหม่</p>
+    </div>
+
+    <div class="card purple" data-label="CLEAN UI">
+        <h3>ซ่อน UI ที่ไม่ต้องการ</h3>
+        <p>Inject CSS ซ่อน navbar, sidebar, cookie banner, floating button — ได้ screenshot ที่สะอาด แสดงเฉพาะ post content</p>
+    </div>
+
+    <div class="card blue" data-label="RETINA">
+        <h3>@2x Retina Quality</h3>
+        <p>ใช้ <code>deviceScaleFactor: 2</code> ได้ภาพคมชัด 2 เท่า เหมาะสำหรับนำไปวิเคราะห์หรือใส่ใน report</p>
+    </div>
+
+    <div class="card orange" data-label="SMART SCROLL">
+        <h3>Auto Scroll + Load Detection</h3>
+        <p>เลื่อนหน้าอัตโนมัติ รอ content โหลด ตรวจจับว่าหมดโพสหรือยัง พร้อม progress bar แสดง % แบบ real-time</p>
+    </div>
+
+    <hr class="divider">
+
+    <!-- RESULTS -->
+    <section class="section-intro">
+        <h2>Results</h2>
+        <p>ผลลัพธ์เทียบกับทำมือ</p>
+    </section>
+
+    <div class="metrics">
+        <div class="metric-card">
+            <div class="num">600</div>
+            <div class="label">โพสต่อรอบ</div>
+        </div>
+        <div class="metric-card">
+            <div class="num blue">4</div>
+            <div class="label">หมวดหมู่</div>
+        </div>
+        <div class="metric-card">
+            <div class="num orange">~12</div>
+            <div class="label">นาที (จาก 6 ชม.)</div>
+        </div>
+        <div class="metric-card">
+            <div class="num purple">@2x</div>
+            <div class="label">Retina Quality</div>
+        </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- LEARNINGS -->
+    <section class="section-intro">
+        <h2>Learnings</h2>
+        <p>สิ่งที่ได้เรียนรู้จากโปรเจกต์นี้</p>
+    </section>
+
+    <div class="learning-card">
+        <strong>Playwright เทพกว่า Puppeteer สำหรับงาน scraping</strong> — Persistent context, auto-wait, locator API ทำให้โค้ดสั้นและเสถียรกว่ามาก ไม่ต้องเขียน sleep/retry เอง
+    </div>
+
+    <div class="learning-card">
+        <strong>Config-driven ดีกว่า Hard-code</strong> — แยก config.json ออกมา ทำให้คนอื่นในทีมแก้หมวดหมู่/จำนวนโพสได้เอง โดยไม่ต้องแตะโค้ด
+    </div>
+
+    <div class="learning-card">
+        <strong>CSS Injection ช่วยเรื่อง clean screenshot</strong> — แทนที่จะ crop ภาพทีหลัง ซ่อน element ที่ไม่ต้องการก่อนแคป ได้ผลลัพธ์ดีกว่าและเร็วกว่า
+    </div>
+
+    <div class="learning-card">
+        <strong>ทำ script ให้ "ดับเบิลคลิกรันได้"</strong> — สร้าง .command (Mac) และ .bat (Windows) ให้คนที่ไม่รู้จัก terminal รันได้ ลด barrier ในทีม
+    </div>
+
+</article>
+
+<!-- ===== CLOSING ===== -->
+<div class="closing">
+    <div class="mascot-half">
+        <img src="https://natpakans-stack.github.io/talk-to-figma-mcp/assets/aw-mascot.avif" alt="Aw mascot">
+    </div>
+    <h2>📸 จาก 6 ชั่วโมงเหลือ 12 นาที</h2>
+    <p>สร้างขึ้นเพราะเบื่อที่จะนั่งแคปโพสทีละรูป — ตอนนี้แค่ดับเบิลคลิกแล้วไปชงกาแฟรอ</p>
+    <div class="stack-icons">
+        <span class="stack-icon">Playwright</span>
+        <span class="stack-icon">Node.js</span>
+        <span class="stack-icon">Mandala Analytics</span>
+        <span class="stack-icon">Retina @2x</span>
+    </div>
+</div>
+
+</body>
+</html>
