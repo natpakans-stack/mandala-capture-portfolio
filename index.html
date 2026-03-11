@@ -313,6 +313,65 @@
         .terminal-body .white { color: #f1f5f9; }
         .terminal-body .dim { color: #475569; }
         .terminal-body .bar { color: #10b981; }
+        .terminal-body .magenta { color: #f472b6; }
+        .terminal-body .red-t { color: #f87171; }
+        .terminal-body .yellow-t { color: #fbbf24; }
+        .terminal-body .blue { color: #60a5fa; }
+        .terminal-body .bar-red { color: #f87171; }
+        .terminal-body .bar-yellow { color: #fbbf24; }
+        .terminal-body .bar-cyan { color: #22d3ee; }
+        .terminal-body .bar-green { color: #4ade80; }
+
+        /* ===== VERSION TIMELINE ===== */
+        .version-timeline {
+            position: relative;
+            padding-left: 24px;
+            border-left: 2px solid var(--border);
+            margin-left: 12px;
+        }
+        .version-item {
+            position: relative;
+            margin-bottom: 20px;
+            padding-left: 20px;
+        }
+        .version-item::before {
+            content: '';
+            position: absolute;
+            left: -31px;
+            top: 6px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--border);
+            border: 2px solid var(--bg);
+        }
+        .version-item.latest::before {
+            background: var(--accent);
+            box-shadow: 0 0 0 4px var(--accent-light);
+        }
+        .version-tag {
+            display: inline-block;
+            background: var(--accent-light);
+            color: var(--accent-dark);
+            padding: 2px 10px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            font-family: 'IBM Plex Mono', monospace;
+            margin-bottom: 4px;
+        }
+        .version-item.latest .version-tag {
+            background: var(--accent);
+            color: white;
+        }
+        .version-desc {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+        .version-desc strong {
+            color: var(--text);
+        }
 
         /* ===== LEARNINGS ===== */
         .learning-card {
@@ -383,6 +442,7 @@
             .metrics { grid-template-columns: repeat(2, 1fr); }
             .code-body { font-size: 0.75rem; }
             .terminal-body { font-size: 0.72rem; }
+            .version-timeline { margin-left: 4px; }
         }
     </style>
 </head>
@@ -391,13 +451,14 @@
 <!-- ===== HERO ===== -->
 <div class="hero">
     <div class="hero-inner">
-        <div class="hero-badge">AUTOMATION SCRIPT</div>
+        <div class="hero-badge">AUTOMATION SCRIPT · v1.5.0</div>
         <h1>📸 Mandala Capture</h1>
-        <p>Script อัตโนมัติที่ใช้ Playwright แคปโพสจาก Mandala Cosmostrend — แบ่งหมวดหมู่ ครั้งละ 150 โพส พร้อม Retina @2x</p>
+        <p>CLI อัตโนมัติที่ใช้ Playwright แคปโพสจาก Mandala Cosmostrend — แบ่งหมวดหมู่ ครั้งละ 150 โพส พร้อม Retina @2x, Colored UI และ Interactive Prompts</p>
         <div class="hero-tags">
             <span>Playwright</span>
             <span>Node.js</span>
-            <span>Web Scraping</span>
+            <span>Interactive CLI</span>
+            <span>ANSI Colors</span>
             <span>Automation</span>
         </div>
     </div>
@@ -405,6 +466,37 @@
 
 <!-- ===== ARTICLE ===== -->
 <article>
+
+    <!-- VERSION HISTORY -->
+    <section class="section-intro">
+        <h2>Version History</h2>
+        <p>จาก script ง่ายๆ จนกลายเป็น CLI เต็มรูปแบบ</p>
+    </section>
+
+    <div class="version-timeline">
+        <div class="version-item latest">
+            <div class="version-tag">v1.5.0</div>
+            <div class="version-desc"><strong>Pre-flight Checklist</strong> — ตรวจ Node.js, Playwright, Chromium, Login session อัตโนมัติก่อนเริ่มงาน</div>
+        </div>
+        <div class="version-item">
+            <div class="version-tag">v1.3.x</div>
+            <div class="version-desc"><strong>Colored UI</strong> — ANSI colors, progress bar สี (แดง→เหลือง→ฟ้า→เขียว), รองรับ terminal ขาว+ดำ</div>
+        </div>
+        <div class="version-item">
+            <div class="version-tag">v1.2.0</div>
+            <div class="version-desc"><strong>Folder Picker</strong> — เลือกโฟลเดอร์บันทึกผ่าน native dialog (Mac/Windows), Login timeout 15 นาที</div>
+        </div>
+        <div class="version-item">
+            <div class="version-tag">v1.1.0</div>
+            <div class="version-desc"><strong>Persistent Login</strong> — Login ครั้งเดียว จำ session ไว้, รองรับ Mac + Windows</div>
+        </div>
+        <div class="version-item">
+            <div class="version-tag">v1.0.0</div>
+            <div class="version-desc"><strong>First Release</strong> — แคปโพส 4 หมวด, ภาพ @2x retina, แยกโฟลเดอร์ตามวันที่</div>
+        </div>
+    </div>
+
+    <hr class="divider">
 
     <!-- PROBLEM -->
     <section class="section-intro">
@@ -432,24 +524,29 @@
     </section>
 
     <div class="flow">
+        <div class="flow-step"><span class="emoji">✅</span>Checklist</div>
+        <span class="flow-arrow">&rarr;</span>
+        <div class="flow-step"><span class="emoji">📁</span>Pick Folder</div>
+        <span class="flow-arrow">&rarr;</span>
         <div class="flow-step"><span class="emoji">🔐</span>Login</div>
         <span class="flow-arrow">&rarr;</span>
-        <div class="flow-step"><span class="emoji">📂</span>Select Category</div>
+        <div class="flow-step"><span class="emoji">📂</span>Categories</div>
         <span class="flow-arrow">&rarr;</span>
-        <div class="flow-step"><span class="emoji">⏱</span>Set Duration</div>
-        <span class="flow-arrow">&rarr;</span>
-        <div class="flow-step"><span class="emoji">📸</span>Capture Posts</div>
+        <div class="flow-step"><span class="emoji">📸</span>Capture</div>
         <span class="flow-arrow">&rarr;</span>
         <div class="flow-step"><span class="emoji">💾</span>Save @2x</div>
     </div>
 
     <div class="card" data-label="HOW IT WORKS">
-        <h3>Auto Capture ทีละ Post Card</h3>
+        <h3>v1.5.0 — Full Interactive CLI</h3>
         <ul>
-            <li>Login ผ่าน Google OAuth (จำ session ครั้งแรกครั้งเดียว)</li>
-            <li>เลือกหมวดหมู่จาก config — Travel, Food, Horoscope, Sci-Tech</li>
+            <li>Pre-flight Checklist ตรวจ Node.js, Playwright, Chromium, Login session</li>
+            <li>Interactive Prompts — [Enter] เริ่ม, [q] ออก, [f] เปิด Folder Picker</li>
+            <li>Native Folder Picker — Mac (AppleScript) / Windows (PowerShell)</li>
+            <li>Login ผ่าน Google OAuth — จำ session ไว้ 15 นาที timeout</li>
             <li>ซ่อน UI ที่ไม่ต้องการ (navbar, sidebar, popup, cookie banner)</li>
             <li>Scroll + รอโหลดรูป → screenshot แต่ละ <code>.grid-item</code></li>
+            <li>Colored Progress Bar — สีเปลี่ยนตาม % (แดง→เหลือง→ฟ้า→เขียว)</li>
             <li>บันทึกเป็น PNG @2x retina แยกโฟลเดอร์ตามหมวด + วันที่</li>
         </ul>
     </div>
@@ -500,37 +597,58 @@
             <span class="code-filename">Terminal</span>
         </div>
         <div class="terminal-body">
-<span class="white">╔══════════════════════════════════════════╗</span><br>
-<span class="white">║   Mandala Cosmostrend — Auto Capture     ║</span><br>
-<span class="white">╚══════════════════════════════════════════╝</span><br>
+<span class="magenta">  ███╗   ███╗ █████╗ ███╗   ██╗██████╗  █████╗ ██╗      █████╗</span><br>
+<span class="magenta">  ████╗ ████║██╔══██╗████╗  ██║██╔══██╗██╔══██╗██║     ██╔══██╗</span><br>
+<span class="red-t">  ██╔████╔██║███████║██╔██╗ ██║██║  ██║███████║██║     ███████║</span><br>
+<span class="red-t">  ██║╚██╔╝██║██╔══██║██║╚██╗██║██║  ██║██╔══██║██║     ██╔══██║</span><br>
+<span class="yellow-t">  ██║ ╚═╝ ██║██║  ██║██║ ╚████║██████╔╝██║  ██║███████╗██║  ██║</span><br>
+<span class="yellow-t">  ╚═╝     ╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝╚═════╝ ╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝</span><br>
+<span class="dim">  C O S M O S T R E N D</span>   <span class="magenta">Auto Capture</span>  <span class="dim">v1.5.0</span><br>
 <br>
-<span class="cyan">📅 วันที่: 2026-03-11</span><br>
-<span class="cyan">⏱  ระยะเวลา: 7 วัน</span><br>
-<span class="cyan">📊 จำนวนโพสต่อหมวด: 150</span><br>
-<span class="cyan">📂 หมวดหมู่: travel, food, horoscope, scitech</span><br>
+<span class="blue">  ┌─ Release Notes ────────────────────────────┐</span><br>
+<span class="blue">  │</span> <span class="green">v1.5.0</span> <span class="dim">— Checklist ตรวจสอบก่อนเริ่ม</span>            <span class="blue">│</span><br>
+<span class="blue">  │</span> <span class="cyan">v1.3.x</span> <span class="dim">— UI สี, progress bar, รองรับ ขาว+ดำ</span>    <span class="blue">│</span><br>
+<span class="blue">  │</span> <span class="cyan">v1.2.0</span> <span class="dim">— เลือกโฟลเดอร์ได้, Login 15 นาที</span>       <span class="blue">│</span><br>
+<span class="blue">  │</span> <span class="cyan">v1.0.0</span> <span class="dim">— แคปโพส 4 หมวด, ภาพ @2x retina</span>         <span class="blue">│</span><br>
+<span class="blue">  └────────────────────────────────────────────┘</span><br>
 <br>
-<span class="green">✅ เข้าสู่ระบบสำเร็จ</span><br>
+<span class="white">  Checklist</span> <span class="green">พร้อมใช้งาน</span><br>
+<span class="blue">  ──────────────────────────────────────────</span><br>
+<span class="green">  ✔</span> Node.js          <span class="dim">v20.11.0</span><br>
+<span class="green">  ✔</span> Playwright       <span class="dim">installed</span><br>
+<span class="green">  ✔</span> Chromium         <span class="dim">installed</span><br>
+<span class="green">  ✔</span> Login session    <span class="dim">จำไว้แล้ว (ไม่ต้อง login ใหม่)</span><br>
 <br>
-<span class="white">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span><br>
-<span class="yellow">📂 [1/4] การเดินทางและการท่องเที่ยว</span><br>
-<span class="white">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span><br>
-<span class="green">   ✅ เลือกหมวดแล้ว</span><br>
-<span class="dim">   ⏳ รอข้อมูลโหลด...</span><br>
-<span class="bar">   ████████████████████ 100% (150/150)</span><br>
-<span class="green">   ✅ เสร็จ: 150 โพส → travel/</span><br>
+<span class="white">  Configuration</span><br>
+<span class="blue">  ──────────────────────────────────────────</span><br>
+<span class="blue">  📅</span> วันที่          <span class="white">2026-03-11</span><br>
+<span class="blue">  ⏱</span>  ระยะเวลา       <span class="white">7 วัน</span><br>
+<span class="blue">  📊</span> โพสต่อหมวด     <span class="white">150</span><br>
+<span class="blue">  📂</span> หมวดหมู่        <span class="magenta">travel</span> <span class="dim">·</span> <span class="magenta">food</span> <span class="dim">·</span> <span class="magenta">horoscope</span> <span class="dim">·</span> <span class="magenta">scitech</span><br>
 <br>
-<span class="white">╔══════════════════════════════════════════╗</span><br>
-<span class="white">║             🎉 เสร็จทั้งหมด!             ║</span><br>
-<span class="white">╚══════════════════════════════════════════╝</span><br>
+  <span class="green">[Enter]</span> <span class="white">เริ่มต้นใช้งาน</span>  <span class="dim">|</span>  <span class="red-t">[q]</span> ออก: <br>
 <br>
-<span class="cyan">📁 captures/2026-03-04_2026-03-11/</span><br>
-<span class="dim">   └─ travel/    (150 โพส)</span><br>
-<span class="dim">   └─ food/      (150 โพส)</span><br>
-<span class="dim">   └─ horoscope/ (150 โพส)</span><br>
-<span class="dim">   └─ scitech/   (150 โพส)</span><br>
+<span class="magenta">  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span><br>
+<span class="white">  📂 [1/4]</span> <span class="magenta">การเดินทางและการท่องเที่ยว</span><br>
+<span class="magenta">  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span><br>
+<span class="green">  ✔</span> เลือกหมวดแล้ว<br>
+<span class="dim">  ⏳ รอข้อมูลโหลด...</span><br>
+  <span class="bar-red">██████</span><span class="bar-yellow">██████</span><span class="bar-cyan">██████</span><span class="bar-green">████████████</span> <span class="green">100%</span> <span class="dim">(150/150)</span><br>
+<span class="green">  ✔ เสร็จ:</span> <span class="white">150 โพส</span> → <span class="dim">travel/</span><br>
 <br>
-<span class="cyan">⏱  ใช้เวลา: 12 นาที 34 วินาที</span><br>
-<span class="cyan">📐 คุณภาพ: @2x retina</span>
+<span class="green">  ╔══════════════════════════════════════════╗</span><br>
+<span class="green">  ║</span>         <span class="green">🎉  เสร็จทั้งหมด!</span>               <span class="green">║</span><br>
+<span class="green">  ╚══════════════════════════════════════════╝</span><br>
+<br>
+<span class="blue">  📁</span> <span class="white">captures/2026-03-04_2026-03-11/</span><br>
+<span class="dim">     └─</span> <span class="magenta">travel/</span>  <span class="dim">(150 โพส)</span><br>
+<span class="dim">     └─</span> <span class="magenta">food/</span>  <span class="dim">(150 โพส)</span><br>
+<span class="dim">     └─</span> <span class="magenta">horoscope/</span>  <span class="dim">(150 โพส)</span><br>
+<span class="dim">     └─</span> <span class="magenta">scitech/</span>  <span class="dim">(150 โพส)</span><br>
+<br>
+<span class="blue">  ⏱</span>  ใช้เวลา: <span class="white">12 นาที 34 วินาที</span><br>
+<span class="blue">  📊</span> รวม: <span class="green">600</span> <span class="dim">ภาพ</span><br>
+<span class="blue">  📐</span> คุณภาพ: <span class="green">@2x retina</span>
         </div>
     </div>
 
@@ -542,24 +660,34 @@
         <p>ฟีเจอร์ที่ออกแบบมาแก้ปัญหาจริง</p>
     </section>
 
+    <div class="card" data-label="NEW IN v1.5">
+        <h3>✅ Pre-flight Checklist</h3>
+        <p>ตรวจสอบ Node.js, Playwright, Chromium และ Login session อัตโนมัติก่อนเริ่มงาน — ถ้าขาดอะไรจะบอกทันทีพร้อมวิธีแก้</p>
+    </div>
+
+    <div class="card purple" data-label="INTERACTIVE">
+        <h3>🎮 Interactive Prompts</h3>
+        <p>[Enter] เริ่มใช้งาน, [q] ออก, [f] เปิด Finder/Explorer เลือกโฟลเดอร์ — ใช้งานง่ายแม้ไม่คุ้น terminal</p>
+    </div>
+
+    <div class="card blue" data-label="FOLDER PICKER">
+        <h3>📁 Native Folder Picker</h3>
+        <p>เปิดหน้าต่างเลือกโฟลเดอร์แบบ native — Mac ใช้ AppleScript, Windows ใช้ PowerShell — เลือกที่บันทึกได้เลยไม่ต้องพิมพ์ path</p>
+    </div>
+
+    <div class="card orange" data-label="COLORED UI">
+        <h3>🎨 Colored Progress Bar</h3>
+        <p>Progress bar เปลี่ยนสีตาม % — แดง (&lt;30%), เหลือง (&lt;60%), ฟ้า (&lt;90%), เขียว (100%) พร้อม ASCII art logo แบบ gradient</p>
+    </div>
+
     <div class="card" data-label="SESSION">
-        <h3>Persistent Login — Login ครั้งเดียว</h3>
-        <p>ใช้ <code>launchPersistentContext</code> เก็บ session ไว้ ครั้งแรก login ผ่าน Google OAuth + 2FA ครั้งต่อไปไม่ต้อง login ใหม่</p>
+        <h3>🔐 Persistent Login — 15 นาที Timeout</h3>
+        <p>ใช้ <code>launchPersistentContext</code> เก็บ session ไว้ ครั้งแรก login ผ่าน Google OAuth + 2FA มีเวลา 15 นาที ครั้งต่อไปไม่ต้อง login ใหม่</p>
     </div>
 
-    <div class="card purple" data-label="CLEAN UI">
-        <h3>ซ่อน UI ที่ไม่ต้องการ</h3>
-        <p>Inject CSS ซ่อน navbar, sidebar, cookie banner, floating button — ได้ screenshot ที่สะอาด แสดงเฉพาะ post content</p>
-    </div>
-
-    <div class="card blue" data-label="RETINA">
-        <h3>@2x Retina Quality</h3>
-        <p>ใช้ <code>deviceScaleFactor: 2</code> ได้ภาพคมชัด 2 เท่า เหมาะสำหรับนำไปวิเคราะห์หรือใส่ใน report</p>
-    </div>
-
-    <div class="card orange" data-label="SMART SCROLL">
-        <h3>Auto Scroll + Load Detection</h3>
-        <p>เลื่อนหน้าอัตโนมัติ รอ content โหลด ตรวจจับว่าหมดโพสหรือยัง พร้อม progress bar แสดง % แบบ real-time</p>
+    <div class="card red" data-label="CLEAN UI">
+        <h3>🧹 ซ่อน UI ที่ไม่ต้องการ</h3>
+        <p>Inject CSS ซ่อน navbar, sidebar, cookie banner, floating button + ตรวจจับ fixed elements — ได้ screenshot สะอาด</p>
     </div>
 
     <hr class="divider">
@@ -606,11 +734,15 @@
     </div>
 
     <div class="learning-card">
-        <strong>CSS Injection ช่วยเรื่อง clean screenshot</strong> — แทนที่จะ crop ภาพทีหลัง ซ่อน element ที่ไม่ต้องการก่อนแคป ได้ผลลัพธ์ดีกว่าและเร็วกว่า
+        <strong>Interactive CLI สำคัญกว่าที่คิด</strong> — เพิ่ม [Enter]/[q]/[f] prompts ทำให้คนที่ไม่คุ้น terminal ใช้งานได้ทันที Pre-flight checklist ลดปัญหา "รันแล้ว error" ได้เยอะ
     </div>
 
     <div class="learning-card">
-        <strong>ทำ script ให้ "ดับเบิลคลิกรันได้"</strong> — สร้าง .command (Mac) และ .bat (Windows) ให้คนที่ไม่รู้จัก terminal รันได้ ลด barrier ในทีม
+        <strong>ANSI Colors ช่วยเรื่อง feedback</strong> — Progress bar สีเปลี่ยนตาม % ทำให้เห็น progress ชัด + ใช้สีเข้ม (dark foreground) รองรับทั้ง terminal ขาวและดำ
+    </div>
+
+    <div class="learning-card">
+        <strong>Native Dialog ดีกว่า path พิมพ์เอง</strong> — AppleScript (Mac) / PowerShell (Windows) เปิด folder picker ได้โดยไม่ต้องพึ่ง dependency เพิ่ม — cross-platform ง่ายกว่าที่คิด
     </div>
 
 </article>
@@ -621,11 +753,12 @@
         <img src="https://natpakans-stack.github.io/talk-to-figma-mcp/assets/aw-mascot.avif" alt="Aw mascot">
     </div>
     <h2>📸 จาก 6 ชั่วโมงเหลือ 12 นาที</h2>
-    <p>สร้างขึ้นเพราะเบื่อที่จะนั่งแคปโพสทีละรูป — ตอนนี้แค่ดับเบิลคลิกแล้วไปชงกาแฟรอ</p>
+    <p>สร้างขึ้นเพราะเบื่อที่จะนั่งแคปโพสทีละรูป — ตอนนี้แค่กด Enter แล้วไปชงกาแฟรอ</p>
     <div class="stack-icons">
         <span class="stack-icon">Playwright</span>
         <span class="stack-icon">Node.js</span>
-        <span class="stack-icon">Mandala Analytics</span>
+        <span class="stack-icon">Interactive CLI</span>
+        <span class="stack-icon">ANSI Colors</span>
         <span class="stack-icon">Retina @2x</span>
     </div>
 </div>
